@@ -1,0 +1,58 @@
+{
+  "title": "Construction project lifecycle",
+  "subtitle": "Project management office · From proposal to handover",
+  "layers": [
+    {
+      "name": "Workspace",
+      "icon": "panels-top-left",
+      "groups": [
+        {
+          "name": "Management dashboard",
+          "items": [
+            { "name": "Portfolio", "icon": "layout-dashboard" },
+            { "name": "Progress", "icon": "calendar-range" },
+            { "name": "Cost analysis", "icon": "chart-column" },
+            { "name": "Risk map", "icon": "map" }
+          ]
+        },
+        {
+          "name": "Team workspace",
+          "items": [
+            { "name": "Tasks", "icon": "list-checks" },
+            { "name": "Approval alerts", "icon": "bell-ring" },
+            { "name": "Discussions", "icon": "messages-square" },
+            { "name": "Shared files", "icon": "folder-open" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Project stages",
+      "icon": "workflow",
+      "process": true,
+      "groups": [
+        { "name": "Initiation", "columns": 1, "items": ["Collect requirements", "Assess feasibility", "Approve the project"] },
+        { "name": "Planning", "columns": 1, "items": ["Break down tasks", "Schedule resources", "Confirm the budget"] },
+        { "name": "Site work", "columns": 1, "items": ["Report progress", "Inspect quality", "Manage changes"] },
+        { "name": "Handover", "columns": 1, "items": ["Sign off on the work", "Settle contracts", "Archive records"] }
+      ]
+    },
+    {
+      "name": "Shared services",
+      "icon": "boxes",
+      "groups": [
+        { "name": "Teams and access", "items": ["Members", "Roles", "Project groups"] },
+        { "name": "Workflow settings", "items": ["Approvals", "Form templates", "Time limits"] },
+        { "name": "Document control", "items": ["Folder rules", "Version history", "Access logs"] }
+      ]
+    },
+    {
+      "name": "Integrations",
+      "icon": "plug",
+      "groups": [
+        { "name": "Collaboration tools", "items": ["WeCom", "Feishu", "DingTalk"] },
+        { "name": "Business systems", "items": ["Finance", "Procurement", "E-signatures"] }
+      ]
+    }
+  ]
+}

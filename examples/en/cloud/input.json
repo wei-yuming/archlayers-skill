@@ -1,0 +1,144 @@
+{
+  "title": "Multi-tenant cloud platform",
+  "subtitle": "Campus services · Access and resource management",
+  "left": {
+    "name": "Users & devices",
+    "items": [
+      { "name": "Campus staff", "icon": "users", "note": "Staff portal" },
+      { "name": "Tenants", "icon": "building", "note": "Tenant console" },
+      { "name": "Providers", "icon": "handshake", "note": "Public API" },
+      { "name": "IoT devices", "icon": "radio-tower", "note": "Device gateway" }
+    ]
+  },
+  "layers": [
+    {
+      "name": "Access",
+      "arrow": "down",
+      "icon": "globe",
+      "groups": [
+        {
+          "items": [
+            { "name": "DNS", "icon": "globe" },
+            { "name": "CDN", "icon": "network" },
+            { "name": "WAF", "icon": "shield" },
+            { "name": "Load balancer", "icon": "split" },
+            { "name": "API gateway", "icon": "door-open" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cloud services",
+      "arrow": "up",
+      "icon": "cloud",
+      "groups": [
+        {
+          "name": "Core services",
+          "columns": 2,
+          "items": [
+            { "name": "Compute", "icon": "server", "note": "VM" },
+            { "name": "Disk storage", "icon": "hard-drive", "note": "SSD" },
+            { "name": "Private network", "icon": "network", "note": "VPC" },
+            { "name": "Database", "icon": "database", "note": "MySQL" }
+          ]
+        },
+        {
+          "name": "Platform services",
+          "columns": 2,
+          "items": [
+            { "name": "Orchestration", "icon": "container", "note": "Kubernetes" },
+            { "name": "Message queue", "icon": "messages-square", "note": "RabbitMQ" },
+            { "name": "Distributed cache", "icon": "layers", "note": "Redis" },
+            { "name": "Continuous delivery", "icon": "git-branch", "note": "Argo CD" }
+          ]
+        },
+        {
+          "name": "Business apps",
+          "columns": 1,
+          "items": [
+            { "name": "Space leasing", "icon": "building" },
+            { "name": "Visitor access", "icon": "contact" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Resource control",
+      "arrow": "up",
+      "icon": "sliders-horizontal",
+      "groups": [
+        {
+          "items": [
+            { "name": "Scheduler", "icon": "workflow" },
+            { "name": "VM images", "icon": "package" },
+            { "name": "Tenant quotas", "icon": "users" },
+            { "name": "Usage billing", "icon": "calculator" },
+            { "name": "Auto scaling", "icon": "expand" },
+            { "name": "Backup & restore", "icon": "history" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Resource pools",
+      "icon": "server",
+      "groups": [
+        {
+          "name": "Compute pool",
+          "items": [
+            { "name": "General purpose", "icon": "server" },
+            { "name": "GPU", "icon": "cpu" },
+            { "name": "Edge", "icon": "router" }
+          ]
+        },
+        {
+          "name": "Storage pool",
+          "items": [
+            { "name": "Block", "icon": "hard-drive" },
+            { "name": "File", "icon": "folder" },
+            { "name": "Object", "icon": "archive" }
+          ]
+        },
+        {
+          "name": "Network pool",
+          "items": [
+            { "name": "Switches", "icon": "network" },
+            { "name": "Routers", "icon": "router" },
+            { "name": "Firewalls", "icon": "shield" }
+          ]
+        }
+      ],
+      "bar": "Data center · Rack power / Precision cooling / Fire protection / Physical access control"
+    }
+  ],
+  "right": [
+    {
+      "name": "Operations",
+      "items": [
+        { "name": "Monitoring", "icon": "activity", "note": "Metrics · Alerts" },
+        { "name": "Configuration", "icon": "settings", "note": "Changes · Versions" },
+        { "name": "Service desk", "icon": "clipboard-list", "note": "Intake · Assignment" },
+        { "name": "Cost analysis", "icon": "chart-pie", "note": "Usage · Invoices" }
+      ]
+    },
+    {
+      "name": "Security",
+      "items": [
+        { "name": "Authentication", "icon": "user-check", "note": "SSO · MFA" },
+        { "name": "Access control", "icon": "key-round", "note": "Roles · Policies" },
+        { "name": "Security audits", "icon": "file-search", "note": "Activity logs" },
+        { "name": "Data protection", "icon": "lock", "note": "Masking · Backups" }
+      ]
+    }
+  ],
+  "flow": [
+    { "name": "Staff portal", "icon": "users" },
+    { "name": "DNS", "icon": "globe" },
+    { "name": "CDN", "icon": "network" },
+    { "name": "WAF", "icon": "shield" },
+    { "name": "Load balancer", "icon": "split" },
+    { "name": "API gateway", "icon": "door-open" },
+    { "name": "Space leasing", "icon": "building" },
+    { "name": "Database", "icon": "database" }
+  ]
+}

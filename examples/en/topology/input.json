@@ -1,0 +1,69 @@
+{
+  "title": "Storefront microservices",
+  "subtitle": "Product lookups, orders and asynchronous notifications",
+  "groups": [
+    {
+      "name": "Clients",
+      "items": [
+        { "id": "web", "name": "Online store", "icon": "monitor", "note": "Web" },
+        { "id": "app", "name": "Mobile app", "icon": "smartphone", "note": "iOS / Android" }
+      ]
+    },
+    {
+      "name": "Access layer",
+      "items": [
+        { "id": "lb", "name": "Load balancer", "icon": "network", "note": "Nginx" },
+        { "id": "gateway", "name": "API gateway", "icon": "waypoints", "note": "Routing & rate limits" },
+        { "id": "auth", "name": "Authentication", "icon": "shield-check", "note": "OAuth 2.0" }
+      ]
+    },
+    {
+      "name": "Core services",
+      "items": [
+        { "id": "catalog", "name": "Catalog", "icon": "package-open", "note": "Product details" },
+        { "id": "orders", "name": "Orders", "icon": "receipt-text", "note": "Create & cancel" },
+        { "id": "inventory", "name": "Inventory", "icon": "warehouse", "note": "Reserve & release" }
+      ]
+    },
+    {
+      "name": "Data & events",
+      "items": [
+        { "id": "cache", "name": "Product cache", "icon": "layers", "note": "Redis" },
+        { "id": "mq", "name": "Order events", "icon": "messages-square", "note": "RabbitMQ" },
+        { "id": "primary", "name": "Primary database", "icon": "database", "note": "MySQL" }
+      ]
+    },
+    {
+      "name": "Storage & delivery",
+      "items": [
+        { "id": "products", "name": "Product database", "icon": "database", "note": "PostgreSQL" },
+        { "id": "notify", "name": "Notifications", "icon": "mail", "note": "SMS & email" },
+        { "id": "replica", "name": "Read replica", "icon": "database-backup", "note": "MySQL" }
+      ]
+    }
+  ],
+  "links": [
+    { "from": "web", "to": "lb", "label": "HTTPS" },
+    { "from": "app", "to": "lb", "label": "HTTPS" },
+    { "from": "lb", "to": "gateway", "label": "Forward" },
+    { "from": "gateway", "to": "auth", "label": "Verify" },
+    { "from": "gateway", "to": "catalog" },
+    { "from": "gateway", "to": "orders" },
+    { "from": "gateway", "to": "inventory" },
+    { "from": "catalog", "to": "cache", "label": "Lookup" },
+    { "from": "catalog", "to": "products", "label": "Cache miss" },
+    { "from": "orders", "to": "inventory", "label": "Reserve" },
+    { "from": "orders", "to": "mq", "label": "Publish", "dashed": true },
+    { "from": "mq", "to": "notify", "label": "Push", "dashed": true },
+    { "from": "orders", "to": "primary" },
+    { "from": "inventory", "to": "primary" },
+    { "from": "primary", "to": "replica", "label": "Replicate" }
+  ],
+  "flow": [
+    { "name": "Commit", "icon": "git-commit-horizontal" },
+    { "name": "Automated tests", "icon": "flask-conical" },
+    { "name": "Maven build", "icon": "package" },
+    { "name": "Image registry", "icon": "container" },
+    { "name": "Cluster deployment", "icon": "server" }
+  ]
+}

@@ -6,9 +6,9 @@
 
 > Draw our retail platform in five layers. Group purchasing, inventory and logistics under business services. Put governance on the right and the replenishment process along the bottom.
 
-![Retail supply chain with five colored layers and a governance panel](examples/layered/architecture.png)
+![Retail supply chain with five colored layers and a governance panel](examples/en/layered/architecture.png)
 
-[Original brief](examples/layered/brief.md) · [Editable draw.io](examples/layered/architecture.drawio) · [SVG](examples/layered/architecture.svg) · [JSON](examples/layered/architecture.json) · [Offline HTML](examples/layered/architecture.html)
+[Original brief](examples/en/layered/brief.md) · [Editable draw.io](examples/en/layered/architecture.drawio) · [SVG](examples/en/layered/architecture.svg) · [JSON](examples/en/layered/architecture.json) · [Offline HTML](examples/en/layered/architecture.html)
 
 The agent reads the source and writes a small JSON document. ArchLayers lays out bounded groups, measures text, routes service calls, and renders locally. No separate image generation key or hosted diagram service is required. Your agent's normal data handling still applies to the input you give it.
 
@@ -34,26 +34,26 @@ Each folder contains a written brief, the input spec and all five deliverables. 
 
 | Layout | What it shows |
 | --- | --- |
-| [Layered](examples/layered) | Color-coded layers, nested modules, a shared interface, governance and the order fulfillment sequence |
-| [Topology](examples/topology) | Service groups, synchronous calls, asynchronous consumers, database replication and CI/CD |
-| [Enterprise](examples/enterprise) | A compact capability matrix for a manufacturing data platform |
-| [Business](examples/business) | Project stages and common capabilities from intake to handoff |
-| [Cloud](examples/cloud) | Access, tenant services, resource pools, operations and security |
+| [Layered](examples/en/layered) | Color-coded layers, nested modules, a shared interface, governance and the order fulfillment sequence |
+| [Topology](examples/en/topology) | Service groups, synchronous calls, asynchronous consumers, database replication and CI/CD |
+| [Enterprise](examples/en/enterprise) | A compact capability matrix for a manufacturing data platform |
+| [Business](examples/en/business) | Project stages and common capabilities from intake to handoff |
+| [Cloud](examples/en/cloud) | Access, tenant services, resource pools, operations and security |
 
 ### Service topology
 
-[![Storefront, gateway, service clusters and event consumers](examples/topology/architecture.png)](examples/topology)
+[![Storefront, gateway, service clusters and event consumers](examples/en/topology/architecture.png)](examples/en/topology)
 
 ### Cloud platform
 
-[![Multi-tenant platform with user, operations and security panels](examples/cloud/architecture.png)](examples/cloud)
+[![Multi-tenant platform with user, operations and security panels](examples/en/cloud/architecture.png)](examples/en/cloud)
 
 <details>
 <summary>Enterprise capability matrix and business process</summary>
 
-[![Enterprise data capabilities](examples/enterprise/architecture.png)](examples/enterprise)
+[![Enterprise data capabilities](examples/en/enterprise/architecture.png)](examples/en/enterprise)
 
-[![Project lifecycle](examples/business/architecture.png)](examples/business)
+[![Project lifecycle](examples/en/business/architecture.png)](examples/en/business)
 
 </details>
 
@@ -65,7 +65,7 @@ Run these commands from the directory where you keep repositories.
 git clone https://github.com/wei-yuming/archlayers-skill.git
 cd archlayers-skill
 npm ci --prefix skills/archlayers --ignore-scripts --no-audit --no-fund
-node skills/archlayers/scripts/render.mjs examples/cloud/input.json --out out/cloud
+node skills/archlayers/scripts/render.mjs examples/en/cloud/input.json --out out/cloud
 ```
 
 Open `out/cloud/architecture.html` locally to pan, zoom, fit the diagram and save the SVG. Download the HTML file before opening it from GitHub. The five output files share a base name.
@@ -87,9 +87,9 @@ The JSON stays authoritative for agent revisions. Direct edits in draw.io remain
 ### Command options
 
 ```sh
-node skills/archlayers/scripts/render.mjs examples/topology/input.json --check
-node skills/archlayers/scripts/render.mjs examples/enterprise/input.json --out out/matrix --formats svg,drawio,json,html
-node skills/archlayers/scripts/render.mjs examples/layered/input.json --template enterprise --out out/alternate
+node skills/archlayers/scripts/render.mjs examples/en/topology/input.json --check
+node skills/archlayers/scripts/render.mjs examples/en/enterprise/input.json --out out/matrix --formats svg,drawio,json,html
+node skills/archlayers/scripts/render.mjs examples/en/layered/input.json --template enterprise --out out/alternate
 ```
 
 - The CLI accepts [JSON](skills/archlayers/references/input.md). Prose interpretation is provided by the host agent. Automatic selection uses the model structure, process markers and title keywords. Topology needs explicit groups and links.

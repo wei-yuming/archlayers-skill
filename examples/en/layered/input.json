@@ -1,0 +1,154 @@
+{
+  "title": "Retail supply chain architecture",
+  "subtitle": "From store replenishment to delivery",
+  "layers": [
+    {
+      "name": "Applications",
+      "icon": "layout-grid",
+      "groups": [
+        {
+          "items": [
+            { "name": "Store orders", "icon": "store" },
+            { "name": "Buyer portal", "icon": "shopping-cart" },
+            { "name": "Supplier portal", "icon": "handshake" },
+            { "name": "Warehouse", "icon": "warehouse" },
+            { "name": "Driver app", "icon": "truck" },
+            { "name": "Dashboard", "icon": "chart-no-axes-combined" }
+          ]
+        }
+      ],
+      "bar": "Unified access · Web portal / Mobile apps / Partner API"
+    },
+    {
+      "name": "Operations",
+      "icon": "briefcase-business",
+      "groups": [
+        {
+          "name": "Purchasing",
+          "items": [
+            { "name": "Demand", "icon": "clipboard-list" },
+            { "name": "Quotes", "icon": "scale" },
+            { "name": "Orders", "icon": "receipt-text" }
+          ]
+        },
+        {
+          "name": "Inventory",
+          "items": [
+            { "name": "Inspections", "icon": "clipboard-check" },
+            { "name": "Batches", "icon": "tag" },
+            { "name": "Counts", "icon": "scan-barcode" }
+          ]
+        },
+        {
+          "name": "Logistics",
+          "items": [
+            { "name": "Dispatch", "icon": "route" },
+            { "name": "Tracking", "icon": "map-pin" },
+            { "name": "Receipts", "icon": "signature" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "icon": "settings",
+      "groups": [
+        {
+          "name": "Replenishment",
+          "items": [
+            { "name": "Forecasts", "icon": "chart-line" },
+            { "name": "Safety stock", "icon": "shield-check" }
+          ]
+        },
+        {
+          "name": "Fulfillment",
+          "items": [
+            { "name": "Allocation", "icon": "boxes" },
+            { "name": "Routing", "icon": "map" }
+          ]
+        },
+        {
+          "name": "Billing",
+          "items": [
+            { "name": "Freight", "icon": "calculator" },
+            { "name": "Invoice audit", "icon": "files" }
+          ]
+        },
+        {
+          "name": "Exceptions",
+          "items": [
+            { "name": "Stock alerts", "icon": "bell" },
+            { "name": "Returns", "icon": "undo" }
+          ]
+        }
+      ],
+      "bar": "Shared event bus · Purchase order issued / Goods received / Delivery confirmed"
+    },
+    {
+      "name": "Data",
+      "icon": "database",
+      "groups": [
+        {
+          "name": "Master data",
+          "items": [
+            { "name": "Products", "icon": "package" },
+            { "name": "Suppliers", "icon": "factory" },
+            { "name": "Stores", "icon": "store" }
+          ]
+        },
+        {
+          "name": "Transactions",
+          "items": [
+            { "name": "Orders", "icon": "database" },
+            { "name": "Stock log", "icon": "scroll-text" },
+            { "name": "Shipments", "icon": "database" }
+          ]
+        },
+        {
+          "name": "Analytics storage",
+          "items": [
+            { "name": "Metrics store", "icon": "chart-column" },
+            { "name": "Receipt archive", "icon": "archive" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "IT resources",
+      "icon": "server",
+      "groups": [
+        {
+          "items": [
+            { "name": "Compute", "icon": "cpu" },
+            { "name": "Containers", "icon": "container" },
+            { "name": "Cache", "icon": "zap" },
+            { "name": "Object storage", "icon": "hard-drive" },
+            { "name": "Network", "icon": "network" },
+            { "name": "Offsite backup", "icon": "cloud-upload" }
+          ]
+        }
+      ]
+    }
+  ],
+  "right": [
+    {
+      "name": "Governance",
+      "items": [
+        { "name": "Identity & access", "icon": "users", "note": "SSO · Role grants" },
+        { "name": "Data quality", "icon": "list-checks", "note": "ID checks · Deduplication" },
+        { "name": "API management", "icon": "plug", "note": "Quotas · Versioning" },
+        { "name": "Monitoring", "icon": "activity", "note": "Metrics · Alerts" },
+        { "name": "Compliance", "icon": "file-check", "note": "Audit trails · Tracing" }
+      ]
+    }
+  ],
+  "flowLabel": "Fulfillment",
+  "flow": [
+    { "name": "Store request", "icon": "store" },
+    { "name": "Purchase order", "icon": "shopping-cart" },
+    { "name": "Supplier ships", "icon": "factory" },
+    { "name": "Inspect & store", "icon": "warehouse" },
+    { "name": "Pick & ship", "icon": "package-open" },
+    { "name": "Confirm delivery", "icon": "truck" }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "title": "Enterprise data platform",
+  "subtitle": "Manufacturing · Factory floor to executive reports",
+  "layers": [
+    {
+      "name": "User apps",
+      "icon": "panels-top-left",
+      "groups": [
+        {
+          "name": "Corporate reporting",
+          "columns": 2,
+          "items": [
+            "Output vs. sales",
+            "Cost accounting",
+            "Delivery dashboard",
+            "Monthly reports"
+          ]
+        },
+        {
+          "name": "Plant operations",
+          "columns": 2,
+          "items": [
+            "Line monitoring",
+            "Yield analysis",
+            "Energy trends",
+            "Downtime tracking"
+          ]
+        },
+        {
+          "name": "Quality traceability",
+          "columns": 2,
+          "items": [
+            "Lot tracking",
+            "Process history",
+            "Defect patterns",
+            "Anomaly alerts"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Data services",
+      "icon": "workflow",
+      "groups": [
+        {
+          "name": "Unified queries",
+          "items": [
+            "Ad hoc SQL",
+            "Semantic queries",
+            "On demand"
+          ]
+        },
+        {
+          "name": "Metrics",
+          "items": [
+            "KPI rules",
+            "Data models",
+            "Publishing"
+          ]
+        },
+        {
+          "name": "Data delivery",
+          "items": [
+            "Public APIs",
+            "Scheduled reports",
+            "Event feeds"
+          ]
+        }
+      ],
+      "bar": "Shared data catalog · Asset search / Field definitions / Data lineage / Access requests"
+    },
+    {
+      "name": "Compute & storage",
+      "icon": "database",
+      "groups": [
+        {
+          "name": "Batch processing",
+          "items": [
+            "Spark SQL",
+            "dbt"
+          ],
+          "columns": 1
+        },
+        {
+          "name": "Stream processing",
+          "items": [
+            "Flink",
+            "Kafka Streams"
+          ],
+          "columns": 1
+        },
+        {
+          "name": "Lakehouse storage",
+          "items": [
+            "Iceberg",
+            "MinIO"
+          ],
+          "columns": 1
+        },
+        {
+          "name": "Online analytics",
+          "items": [
+            "ClickHouse",
+            "Redis"
+          ],
+          "columns": 1
+        }
+      ]
+    },
+    {
+      "name": "Ingestion",
+      "icon": "cable",
+      "groups": [
+        {
+          "name": "Business data sync",
+          "items": [
+            "CDC",
+            "Snapshot sync",
+            "File exchange"
+          ]
+        },
+        {
+          "name": "Industrial telemetry",
+          "items": [
+            "OPC UA",
+            "MQTT",
+            "Edge gateways"
+          ]
+        },
+        {
+          "name": "Message ingestion",
+          "items": [
+            "Kafka",
+            "Event validation",
+            "Retries"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Data sources",
+      "icon": "factory",
+      "groups": [
+        {
+          "name": "Business systems",
+          "items": [
+            "ERP",
+            "MES",
+            "WMS",
+            "QMS"
+          ]
+        },
+        {
+          "name": "Factory floor",
+          "items": [
+            "CNC machines",
+            "Line PLCs",
+            "Energy meters",
+            "Test equipment"
+          ]
+        }
+      ]
+    }
+  ],
+  "right": [
+    {
+      "name": "Platform operations",
+      "items": [
+        {
+          "name": "Job scheduling",
+          "icon": "calendar-clock",
+          "note": "Apache Airflow"
+        },
+        {
+          "name": "Orchestration",
+          "icon": "container",
+          "note": "Kubernetes"
+        },
+        {
+          "name": "Continuous delivery",
+          "icon": "git-branch",
+          "note": "Argo CD"
+        },
+        {
+          "name": "Metrics",
+          "icon": "activity",
+          "note": "Prometheus"
+        },
+        {
+          "name": "Log analysis",
+          "icon": "scroll-text",
+          "note": "Grafana Loki"
+        },
+        {
+          "name": "Alert routing",
+          "icon": "bell-ring",
+          "note": "Alertmanager"
+        }
+      ]
+    }
+  ],
+  "template": "enterprise"
+}
