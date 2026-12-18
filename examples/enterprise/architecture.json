@@ -1,0 +1,203 @@
+{
+  "title": "企业数据平台技术架构",
+  "subtitle": "制造集团 · 从生产现场到经营分析",
+  "layers": [
+    {
+      "name": "应用层",
+      "icon": "panels-top-left",
+      "groups": [
+        {
+          "name": "集团经营",
+          "columns": 2,
+          "items": [
+            "产销分析",
+            "成本核算",
+            "交付看板",
+            "经营月报"
+          ]
+        },
+        {
+          "name": "工厂运营",
+          "columns": 2,
+          "items": [
+            "产线监控",
+            "良率分析",
+            "能耗趋势",
+            "停机追踪"
+          ]
+        },
+        {
+          "name": "质量追溯",
+          "columns": 2,
+          "items": [
+            "批次追踪",
+            "工序回溯",
+            "缺陷分布",
+            "异常预警"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "数据服务层",
+      "icon": "workflow",
+      "groups": [
+        {
+          "name": "统一查询",
+          "items": [
+            "即席 SQL",
+            "语义查询",
+            "自助取数"
+          ]
+        },
+        {
+          "name": "指标服务",
+          "items": [
+            "口径管理",
+            "维度建模",
+            "指标发布"
+          ]
+        },
+        {
+          "name": "数据分发",
+          "items": [
+            "开放 API",
+            "报表订阅",
+            "事件推送"
+          ]
+        }
+      ],
+      "bar": "统一数据目录 · 资产检索 / 字段释义 / 血缘追踪 / 权限申请"
+    },
+    {
+      "name": "计算存储层",
+      "icon": "database",
+      "groups": [
+        {
+          "name": "批量计算",
+          "items": [
+            "Spark SQL",
+            "dbt"
+          ],
+          "columns": 1
+        },
+        {
+          "name": "流式计算",
+          "items": [
+            "Flink",
+            "Kafka Streams"
+          ],
+          "columns": 1
+        },
+        {
+          "name": "湖仓存储",
+          "items": [
+            "Iceberg",
+            "MinIO"
+          ],
+          "columns": 1
+        },
+        {
+          "name": "在线分析",
+          "items": [
+            "ClickHouse",
+            "Redis"
+          ],
+          "columns": 1
+        }
+      ]
+    },
+    {
+      "name": "采集层",
+      "icon": "cable",
+      "groups": [
+        {
+          "name": "业务数据同步",
+          "items": [
+            "增量 CDC",
+            "批量快照",
+            "文件交换"
+          ]
+        },
+        {
+          "name": "工业设备采集",
+          "items": [
+            "OPC UA",
+            "MQTT",
+            "边缘网关"
+          ]
+        },
+        {
+          "name": "消息接入",
+          "items": [
+            "Kafka",
+            "事件校验",
+            "失败重试"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "数据源层",
+      "icon": "factory",
+      "groups": [
+        {
+          "name": "业务系统",
+          "items": [
+            "ERP",
+            "MES",
+            "WMS",
+            "QMS"
+          ]
+        },
+        {
+          "name": "生产现场",
+          "items": [
+            "数控机床",
+            "产线 PLC",
+            "能耗仪表",
+            "检测设备"
+          ]
+        }
+      ]
+    }
+  ],
+  "right": [
+    {
+      "name": "平台运维",
+      "items": [
+        {
+          "name": "任务调度",
+          "icon": "calendar-clock",
+          "note": "Apache Airflow"
+        },
+        {
+          "name": "容器编排",
+          "icon": "container",
+          "note": "Kubernetes"
+        },
+        {
+          "name": "持续交付",
+          "icon": "git-branch",
+          "note": "Argo CD"
+        },
+        {
+          "name": "指标监控",
+          "icon": "activity",
+          "note": "Prometheus"
+        },
+        {
+          "name": "日志分析",
+          "icon": "scroll-text",
+          "note": "Grafana Loki"
+        },
+        {
+          "name": "告警路由",
+          "icon": "bell-ring",
+          "note": "Alertmanager"
+        }
+      ]
+    }
+  ],
+  "template": "enterprise"
+}

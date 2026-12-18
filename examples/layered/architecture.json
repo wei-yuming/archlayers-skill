@@ -1,0 +1,304 @@
+{
+  "title": "数字供应链平台分层架构",
+  "subtitle": "连锁零售 · 从门店补货到仓配履约",
+  "layers": [
+    {
+      "name": "应用层",
+      "icon": "layout-grid",
+      "groups": [
+        {
+          "items": [
+            {
+              "name": "门店订货",
+              "icon": "store"
+            },
+            {
+              "name": "采购工作台",
+              "icon": "shopping-cart"
+            },
+            {
+              "name": "供应商门户",
+              "icon": "handshake"
+            },
+            {
+              "name": "仓库作业",
+              "icon": "warehouse"
+            },
+            {
+              "name": "司机助手",
+              "icon": "truck"
+            },
+            {
+              "name": "运营看板",
+              "icon": "chart-no-axes-combined"
+            }
+          ]
+        }
+      ],
+      "bar": "统一接入 · Web 工作台 / 移动端 / 合作伙伴 API"
+    },
+    {
+      "name": "业务层",
+      "icon": "briefcase-business",
+      "groups": [
+        {
+          "name": "采购协同",
+          "items": [
+            {
+              "name": "需求汇总",
+              "icon": "clipboard-list"
+            },
+            {
+              "name": "询价比价",
+              "icon": "scale"
+            },
+            {
+              "name": "采购订单",
+              "icon": "receipt-text"
+            }
+          ]
+        },
+        {
+          "name": "库存管理",
+          "items": [
+            {
+              "name": "收货质检",
+              "icon": "clipboard-check"
+            },
+            {
+              "name": "批次管理",
+              "icon": "tag"
+            },
+            {
+              "name": "库存盘点",
+              "icon": "scan-barcode"
+            }
+          ]
+        },
+        {
+          "name": "运输履约",
+          "items": [
+            {
+              "name": "运单分配",
+              "icon": "route"
+            },
+            {
+              "name": "在途跟踪",
+              "icon": "map-pin"
+            },
+            {
+              "name": "签收回单",
+              "icon": "signature"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "能力层",
+      "icon": "settings",
+      "groups": [
+        {
+          "name": "补货决策",
+          "items": [
+            {
+              "name": "销量预测",
+              "icon": "chart-line"
+            },
+            {
+              "name": "安全库存",
+              "icon": "shield-check"
+            }
+          ]
+        },
+        {
+          "name": "履约调度",
+          "items": [
+            {
+              "name": "仓库分配",
+              "icon": "boxes"
+            },
+            {
+              "name": "线路规划",
+              "icon": "map"
+            }
+          ]
+        },
+        {
+          "name": "费用结算",
+          "items": [
+            {
+              "name": "运费计算",
+              "icon": "calculator"
+            },
+            {
+              "name": "账单核对",
+              "icon": "files"
+            }
+          ]
+        },
+        {
+          "name": "异常处理",
+          "items": [
+            {
+              "name": "缺货预警",
+              "icon": "bell"
+            },
+            {
+              "name": "退货审批",
+              "icon": "undo"
+            }
+          ]
+        }
+      ],
+      "bar": "共享事件总线 · 采购单已下达 / 商品已入库 / 配送已签收"
+    },
+    {
+      "name": "数据层",
+      "icon": "database",
+      "groups": [
+        {
+          "name": "主数据",
+          "items": [
+            {
+              "name": "商品",
+              "icon": "package"
+            },
+            {
+              "name": "供应商",
+              "icon": "factory"
+            },
+            {
+              "name": "门店",
+              "icon": "store"
+            }
+          ]
+        },
+        {
+          "name": "交易记录",
+          "items": [
+            {
+              "name": "订单库",
+              "icon": "database"
+            },
+            {
+              "name": "库存流水",
+              "icon": "scroll-text"
+            },
+            {
+              "name": "运单库",
+              "icon": "database"
+            }
+          ]
+        },
+        {
+          "name": "分析存储",
+          "items": [
+            {
+              "name": "指标仓库",
+              "icon": "chart-column"
+            },
+            {
+              "name": "回单归档",
+              "icon": "archive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "基础设施层",
+      "icon": "server",
+      "groups": [
+        {
+          "items": [
+            {
+              "name": "计算节点",
+              "icon": "cpu"
+            },
+            {
+              "name": "容器集群",
+              "icon": "container"
+            },
+            {
+              "name": "高速缓存",
+              "icon": "zap"
+            },
+            {
+              "name": "对象存储",
+              "icon": "hard-drive"
+            },
+            {
+              "name": "专有网络",
+              "icon": "network"
+            },
+            {
+              "name": "异地备份",
+              "icon": "cloud-upload"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "right": [
+    {
+      "name": "支撑与治理",
+      "items": [
+        {
+          "name": "身份与权限",
+          "icon": "users",
+          "note": "单点登录 · 角色授权"
+        },
+        {
+          "name": "数据质量",
+          "icon": "list-checks",
+          "note": "编码校验 · 去重"
+        },
+        {
+          "name": "接口管理",
+          "icon": "plug",
+          "note": "配额控制 · 版本管理"
+        },
+        {
+          "name": "运行监控",
+          "icon": "activity",
+          "note": "指标采集 · 告警"
+        },
+        {
+          "name": "合规审计",
+          "icon": "file-check",
+          "note": "操作留痕 · 追溯"
+        }
+      ]
+    }
+  ],
+  "flowLabel": "履约流程",
+  "flow": [
+    {
+      "name": "门店申请",
+      "icon": "store"
+    },
+    {
+      "name": "采购下单",
+      "icon": "shopping-cart"
+    },
+    {
+      "name": "供应商发货",
+      "icon": "factory"
+    },
+    {
+      "name": "质检入库",
+      "icon": "warehouse"
+    },
+    {
+      "name": "分拣出库",
+      "icon": "package-open"
+    },
+    {
+      "name": "配送签收",
+      "icon": "truck"
+    }
+  ],
+  "template": "layered"
+}

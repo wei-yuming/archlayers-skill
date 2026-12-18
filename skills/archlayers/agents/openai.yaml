@@ -1,0 +1,4 @@
+interface:
+  display_name: "ArchLayers"
+  short_description: "Create editable architecture diagrams from technical docs"
+  default_prompt: "Use $archlayers to turn this design document into an editable architecture diagram."

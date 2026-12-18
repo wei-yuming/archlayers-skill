@@ -1,0 +1,315 @@
+{
+  "title": "多租户云平台架构",
+  "subtitle": "园区数字服务 · 统一接入与资源管理",
+  "left": {
+    "name": "用户访问",
+    "items": [
+      {
+        "name": "园区员工",
+        "icon": "users",
+        "note": "员工门户"
+      },
+      {
+        "name": "入驻企业",
+        "icon": "building",
+        "note": "租户控制台"
+      },
+      {
+        "name": "服务商",
+        "icon": "handshake",
+        "note": "开放接口"
+      },
+      {
+        "name": "物联设备",
+        "icon": "radio-tower",
+        "note": "设备网关"
+      }
+    ]
+  },
+  "layers": [
+    {
+      "name": "接入层",
+      "arrow": "down",
+      "icon": "globe",
+      "groups": [
+        {
+          "items": [
+            {
+              "name": "DNS 解析",
+              "icon": "globe"
+            },
+            {
+              "name": "CDN 加速",
+              "icon": "network"
+            },
+            {
+              "name": "WAF 防护",
+              "icon": "shield"
+            },
+            {
+              "name": "负载均衡",
+              "icon": "split"
+            },
+            {
+              "name": "API 网关",
+              "icon": "door-open"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "云服务层",
+      "arrow": "up",
+      "icon": "cloud",
+      "groups": [
+        {
+          "name": "基础服务",
+          "columns": 2,
+          "items": [
+            {
+              "name": "云主机",
+              "icon": "server",
+              "note": "VM"
+            },
+            {
+              "name": "云硬盘",
+              "icon": "hard-drive",
+              "note": "SSD"
+            },
+            {
+              "name": "私有网络",
+              "icon": "network",
+              "note": "VPC"
+            },
+            {
+              "name": "云数据库",
+              "icon": "database",
+              "note": "MySQL"
+            }
+          ]
+        },
+        {
+          "name": "平台服务",
+          "columns": 2,
+          "items": [
+            {
+              "name": "容器编排",
+              "icon": "container",
+              "note": "Kubernetes"
+            },
+            {
+              "name": "消息队列",
+              "icon": "messages-square",
+              "note": "RabbitMQ"
+            },
+            {
+              "name": "分布式缓存",
+              "icon": "layers",
+              "note": "Redis"
+            },
+            {
+              "name": "持续交付",
+              "icon": "git-branch",
+              "note": "Argo CD"
+            }
+          ]
+        },
+        {
+          "name": "业务应用",
+          "columns": 1,
+          "items": [
+            {
+              "name": "空间租赁",
+              "icon": "building"
+            },
+            {
+              "name": "访客通行",
+              "icon": "contact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "资源管理层",
+      "arrow": "up",
+      "icon": "sliders-horizontal",
+      "groups": [
+        {
+          "items": [
+            {
+              "name": "资源调度",
+              "icon": "workflow"
+            },
+            {
+              "name": "镜像管理",
+              "icon": "package"
+            },
+            {
+              "name": "租户配额",
+              "icon": "users"
+            },
+            {
+              "name": "用量计费",
+              "icon": "calculator"
+            },
+            {
+              "name": "弹性伸缩",
+              "icon": "expand"
+            },
+            {
+              "name": "备份恢复",
+              "icon": "history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "基础设施层",
+      "icon": "server",
+      "groups": [
+        {
+          "name": "计算资源池",
+          "items": [
+            {
+              "name": "通用节点",
+              "icon": "server"
+            },
+            {
+              "name": "GPU 节点",
+              "icon": "cpu"
+            },
+            {
+              "name": "边缘节点",
+              "icon": "router"
+            }
+          ]
+        },
+        {
+          "name": "存储资源池",
+          "items": [
+            {
+              "name": "块存储",
+              "icon": "hard-drive"
+            },
+            {
+              "name": "文件存储",
+              "icon": "folder"
+            },
+            {
+              "name": "对象存储",
+              "icon": "archive"
+            }
+          ]
+        },
+        {
+          "name": "网络资源池",
+          "items": [
+            {
+              "name": "交换机",
+              "icon": "network"
+            },
+            {
+              "name": "路由器",
+              "icon": "router"
+            },
+            {
+              "name": "防火墙",
+              "icon": "shield"
+            }
+          ]
+        }
+      ],
+      "bar": "数据中心保障 · 机柜供电 / 精密制冷 / 消防联动 / 门禁管理"
+    }
+  ],
+  "right": [
+    {
+      "name": "运维体系",
+      "items": [
+        {
+          "name": "监控告警",
+          "icon": "activity",
+          "note": "运行指标 · 通知"
+        },
+        {
+          "name": "配置管理",
+          "icon": "settings",
+          "note": "变更 · 版本"
+        },
+        {
+          "name": "工单中心",
+          "icon": "clipboard-list",
+          "note": "受理 · 派单"
+        },
+        {
+          "name": "成本分析",
+          "icon": "chart-pie",
+          "note": "用量 · 账单"
+        }
+      ]
+    },
+    {
+      "name": "安全体系",
+      "items": [
+        {
+          "name": "身份认证",
+          "icon": "user-check",
+          "note": "统一登录 · MFA"
+        },
+        {
+          "name": "访问控制",
+          "icon": "key-round",
+          "note": "角色 · 策略"
+        },
+        {
+          "name": "安全审计",
+          "icon": "file-search",
+          "note": "操作 · 留痕"
+        },
+        {
+          "name": "数据保护",
+          "icon": "lock",
+          "note": "脱敏 · 备份"
+        }
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "name": "员工门户",
+      "icon": "users"
+    },
+    {
+      "name": "DNS 解析",
+      "icon": "globe"
+    },
+    {
+      "name": "CDN 加速",
+      "icon": "network"
+    },
+    {
+      "name": "WAF 防护",
+      "icon": "shield"
+    },
+    {
+      "name": "负载均衡",
+      "icon": "split"
+    },
+    {
+      "name": "API 网关",
+      "icon": "door-open"
+    },
+    {
+      "name": "空间租赁",
+      "icon": "building"
+    },
+    {
+      "name": "云数据库",
+      "icon": "database"
+    }
+  ],
+  "template": "cloud"
+}

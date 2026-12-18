@@ -1,0 +1,212 @@
+{
+  "title": "商城微服务拓扑",
+  "subtitle": "商品查询、下单与异步通知",
+  "groups": [
+    {
+      "name": "终端访问",
+      "items": [
+        {
+          "id": "web",
+          "name": "网页商城",
+          "icon": "monitor",
+          "note": "Web"
+        },
+        {
+          "id": "app",
+          "name": "移动商城",
+          "icon": "smartphone",
+          "note": "iOS / Android"
+        }
+      ]
+    },
+    {
+      "name": "统一接入",
+      "items": [
+        {
+          "id": "lb",
+          "name": "负载均衡",
+          "icon": "network",
+          "note": "Nginx"
+        },
+        {
+          "id": "gateway",
+          "name": "API 网关",
+          "icon": "waypoints",
+          "note": "路由与限流"
+        },
+        {
+          "id": "auth",
+          "name": "身份认证",
+          "icon": "shield-check",
+          "note": "OAuth 2.0"
+        }
+      ]
+    },
+    {
+      "name": "业务服务集群",
+      "items": [
+        {
+          "id": "catalog",
+          "name": "商品服务",
+          "icon": "package-open",
+          "note": "商品详情"
+        },
+        {
+          "id": "orders",
+          "name": "订单服务",
+          "icon": "receipt-text",
+          "note": "创建与取消"
+        },
+        {
+          "id": "inventory",
+          "name": "库存服务",
+          "icon": "warehouse",
+          "note": "库存预占与释放"
+        }
+      ]
+    },
+    {
+      "name": "数据与消息",
+      "items": [
+        {
+          "id": "cache",
+          "name": "商品缓存",
+          "icon": "layers",
+          "note": "Redis"
+        },
+        {
+          "id": "mq",
+          "name": "订单消息",
+          "icon": "messages-square",
+          "note": "RabbitMQ"
+        },
+        {
+          "id": "primary",
+          "name": "交易主库",
+          "icon": "database",
+          "note": "MySQL"
+        }
+      ]
+    },
+    {
+      "name": "存储与消费",
+      "items": [
+        {
+          "id": "products",
+          "name": "商品数据库",
+          "icon": "database",
+          "note": "PostgreSQL"
+        },
+        {
+          "id": "notify",
+          "name": "通知服务",
+          "icon": "mail",
+          "note": "短信与邮件"
+        },
+        {
+          "id": "replica",
+          "name": "交易从库",
+          "icon": "database-backup",
+          "note": "MySQL"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "web",
+      "to": "lb",
+      "label": "HTTPS"
+    },
+    {
+      "from": "app",
+      "to": "lb",
+      "label": "HTTPS"
+    },
+    {
+      "from": "lb",
+      "to": "gateway",
+      "label": "转发"
+    },
+    {
+      "from": "gateway",
+      "to": "auth",
+      "label": "鉴权"
+    },
+    {
+      "from": "gateway",
+      "to": "catalog"
+    },
+    {
+      "from": "gateway",
+      "to": "orders"
+    },
+    {
+      "from": "gateway",
+      "to": "inventory"
+    },
+    {
+      "from": "catalog",
+      "to": "cache",
+      "label": "查询"
+    },
+    {
+      "from": "catalog",
+      "to": "products",
+      "label": "回源"
+    },
+    {
+      "from": "orders",
+      "to": "inventory",
+      "label": "预占"
+    },
+    {
+      "from": "orders",
+      "to": "mq",
+      "label": "发布",
+      "dashed": true
+    },
+    {
+      "from": "mq",
+      "to": "notify",
+      "label": "推送",
+      "dashed": true
+    },
+    {
+      "from": "orders",
+      "to": "primary"
+    },
+    {
+      "from": "inventory",
+      "to": "primary"
+    },
+    {
+      "from": "primary",
+      "to": "replica",
+      "label": "复制"
+    }
+  ],
+  "flow": [
+    {
+      "name": "代码提交",
+      "icon": "git-commit-horizontal"
+    },
+    {
+      "name": "自动测试",
+      "icon": "flask-conical"
+    },
+    {
+      "name": "Maven 构建",
+      "icon": "package"
+    },
+    {
+      "name": "镜像仓库",
+      "icon": "container"
+    },
+    {
+      "name": "集群部署",
+      "icon": "server"
+    }
+  ],
+  "template": "topology"
+}

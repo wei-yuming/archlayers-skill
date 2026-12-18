@@ -1,0 +1,150 @@
+{
+  "title": "工程项目全周期业务架构",
+  "subtitle": "项目管理办公室 · 从立项到交付",
+  "layers": [
+    {
+      "name": "工作门户",
+      "icon": "panels-top-left",
+      "groups": [
+        {
+          "name": "管理驾驶舱",
+          "items": [
+            {
+              "name": "项目全景",
+              "icon": "layout-dashboard"
+            },
+            {
+              "name": "进度跟踪",
+              "icon": "calendar-range"
+            },
+            {
+              "name": "成本分析",
+              "icon": "chart-column"
+            },
+            {
+              "name": "风险地图",
+              "icon": "map"
+            }
+          ]
+        },
+        {
+          "name": "协同工作台",
+          "items": [
+            {
+              "name": "待办事项",
+              "icon": "list-checks"
+            },
+            {
+              "name": "审批提醒",
+              "icon": "bell-ring"
+            },
+            {
+              "name": "团队讨论",
+              "icon": "messages-square"
+            },
+            {
+              "name": "文件共享",
+              "icon": "folder-open"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "项目流程",
+      "icon": "workflow",
+      "process": true,
+      "groups": [
+        {
+          "name": "立项评估",
+          "columns": 1,
+          "items": [
+            "需求登记",
+            "可行性评估",
+            "立项审批"
+          ]
+        },
+        {
+          "name": "计划编制",
+          "columns": 1,
+          "items": [
+            "任务分解",
+            "资源排期",
+            "预算确认"
+          ]
+        },
+        {
+          "name": "现场执行",
+          "columns": 1,
+          "items": [
+            "进度填报",
+            "质量巡检",
+            "变更管理"
+          ]
+        },
+        {
+          "name": "验收交付",
+          "columns": 1,
+          "items": [
+            "竣工验收",
+            "合同结算",
+            "资料归档"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "共享能力",
+      "icon": "boxes",
+      "groups": [
+        {
+          "name": "组织与权限",
+          "items": [
+            "成员管理",
+            "角色授权",
+            "项目分组"
+          ]
+        },
+        {
+          "name": "流程配置",
+          "items": [
+            "审批流程",
+            "表单模板",
+            "超时规则"
+          ]
+        },
+        {
+          "name": "文档管理",
+          "items": [
+            "目录规范",
+            "版本记录",
+            "访问审计"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "系统对接",
+      "icon": "plug",
+      "groups": [
+        {
+          "name": "企业协作",
+          "items": [
+            "企业微信",
+            "飞书",
+            "钉钉"
+          ]
+        },
+        {
+          "name": "业务系统",
+          "items": [
+            "财务系统",
+            "采购系统",
+            "电子签章"
+          ]
+        }
+      ]
+    }
+  ],
+  "template": "business"
+}
