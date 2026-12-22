@@ -22,6 +22,8 @@ Honor an explicit template first. Otherwise choose by the main question.
 
 For mixed requests choose the view that answers the user's main question. Create separate views if requested. Never infer a service call just because two items share a layer. Omit unconfirmed details and flag important ambiguities to the user. Ask only if an ambiguity prevents a useful diagram.
 
+When including an ordered `flow`, set `flowLabel` to describe that sequence in the source language. Reserve “CI/CD” for build and deployment pipelines.
+
 ## Render
 
 - Work from the installed skill directory (the directory containing this file). Use absolute paths for the user's spec and output. Keep deliverables in the user's working project.

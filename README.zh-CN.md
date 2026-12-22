@@ -2,7 +2,7 @@
 
 **把技术方案变成可编辑的架构图。** 在 Codex 或其他支持 [Agent Skills](https://agentskills.io) 的工具中，贴入项目说明或提供 Markdown 文档，AI 会选择版式、梳理组件并生成图。
 
-[English](README.md) · [安装](#安装) · [五套示例](#五套示例) · [JSON 格式说明](skills/archlayers/references/input.md) · [MIT 许可证](LICENSE)
+[English](README.md) · [安装](#安装) · [五套示例](#五套示例) · [JSON 格式说明](skills/archlayers/references/input.md) · [贡献指南](CONTRIBUTING.md#中文) · [MIT 许可证](LICENSE)
 
 > 请把连锁零售平台画成五层架构图。采购、库存、运输按业务域分组，右边放治理能力，底部画出从门店申请到配送签收的过程。
 
@@ -43,6 +43,8 @@ npx skills add wei-yuming/archlayers-skill --skill archlayers -a codex
 | [云平台架构](examples/cloud) | 多租户园区。接入、资源池、平台服务、运维和安全 |
 
 ### 微服务拓扑
+
+用 `flowLabel` 指定底部流程的标题。商城示例用 `"CI/CD"` 展示构建和部署。如果改画订单从下单到签收的过程，可填 `"订单履约"`。中文拓扑图省略此字段时默认显示“流程”。
 
 [![商城微服务拓扑](examples/topology/architecture.png)](examples/topology)
 
@@ -87,6 +89,7 @@ AI 按 JSON 重新出图。Draw.io 中的手动调整只保存在该文件里，
 ### 命令行选项
 
 ```sh
+node skills/archlayers/scripts/render.mjs --version
 node skills/archlayers/scripts/render.mjs examples/topology/input.json --check
 node skills/archlayers/scripts/render.mjs examples/enterprise/input.json --out out/matrix --formats svg,drawio,json,html
 node skills/archlayers/scripts/render.mjs examples/layered/input.json --template enterprise --out out/alternate
@@ -103,6 +106,8 @@ ARCHLAYERS_BROWSER_TEST=1 node --test tests/*.test.mjs
 node examples/build.mjs
 ```
 
-最后一条命令会重新生成仓库中的五组样例。反馈排版问题时，请提供脱敏后的最小示例、Node 版本、操作系统、字体和截图。请勿在公开问题中上传保密资料。
+最后一条命令会重新生成五个场景的中英文示例。环境准备和测试步骤见[贡献指南](CONTRIBUTING.md#中文)。
 
-ArchLayers v1.0.0 使用 [MIT 许可证](LICENSE)。[Lucide 图标](https://lucide.dev/) 包括源自 Feather 的作品，详见[图标许可声明](skills/archlayers/ICON-LICENSE.txt)。
+遇到导出失败或标签重叠时，可用虚构名称构造最小示例并[反馈问题](https://github.com/wei-yuming/archlayers-skill/issues/new?template=bug_report.md)。请先移除输入和截图中的敏感信息。
+
+[ArchLayers v1.0.1](CHANGELOG.md) 使用 [MIT 许可证](LICENSE)。[Lucide 图标](https://lucide.dev/) 包括源自 Feather 的作品，详见[图标许可声明](skills/archlayers/ICON-LICENSE.txt)。

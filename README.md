@@ -2,7 +2,7 @@
 
 **Turn technical documents into editable architecture diagrams.** An Agent Skill for Codex and other [Agent Skills](https://agentskills.io) clients. Describe a system in English or Chinese, or point the agent at a Markdown document.
 
-[简体中文](README.zh-CN.md) · [Install](#install) · [All five examples](#gallery) · [Input reference](skills/archlayers/references/input.md) · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · [Install](#install) · [All five examples](#gallery) · [Input reference](skills/archlayers/references/input.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
 > Draw our retail platform in five layers. Group purchasing, inventory and logistics under business services. Put governance on the right and the replenishment process along the bottom.
 
@@ -41,6 +41,8 @@ Each folder contains a written brief, the input spec and all five deliverables. 
 | [Cloud](examples/en/cloud) | Access, tenant services, resource pools, operations and security |
 
 ### Service topology
+
+Name the bottom row with `flowLabel`. The storefront example uses `"CI/CD"` for its release pipeline. For an order journey, use a label such as `"Fulfillment"`. An English topology without a label defaults to “Flow”.
 
 [![Storefront, gateway, service clusters and event consumers](examples/en/topology/architecture.png)](examples/en/topology)
 
@@ -87,6 +89,7 @@ The JSON stays authoritative for agent revisions. Direct edits in draw.io remain
 ### Command options
 
 ```sh
+node skills/archlayers/scripts/render.mjs --version
 node skills/archlayers/scripts/render.mjs examples/en/topology/input.json --check
 node skills/archlayers/scripts/render.mjs examples/en/enterprise/input.json --out out/matrix --formats svg,drawio,json,html
 node skills/archlayers/scripts/render.mjs examples/en/layered/input.json --template enterprise --out out/alternate
@@ -104,6 +107,8 @@ ARCHLAYERS_BROWSER_TEST=1 node --test tests/*.test.mjs
 node examples/build.mjs
 ```
 
-When reporting layout issues, include a minimal anonymized input, Node version, operating system, font and a screenshot. Do not publish confidential system descriptions.
+The last command rebuilds the five examples in both languages. See the [contribution guide](CONTRIBUTING.md) for setup and test instructions.
 
-ArchLayers v1.0.0 is distributed under [MIT](LICENSE). The [Lucide](https://lucide.dev/) icons include work from Feather. See [icon license notices](skills/archlayers/ICON-LICENSE.txt).
+If an export fails or a label overlaps, [report a problem](https://github.com/wei-yuming/archlayers-skill/issues/new?template=bug_report.md) with a minimal example that uses fictional names. Remove confidential details from inputs and screenshots.
+
+[ArchLayers v1.0.1](CHANGELOG.md) is distributed under [MIT](LICENSE). The [Lucide](https://lucide.dev/) icons include work from Feather. See [icon license notices](skills/archlayers/ICON-LICENSE.txt).

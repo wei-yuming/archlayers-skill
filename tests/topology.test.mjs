@@ -84,3 +84,20 @@ test('renaming a service preserves all incoming and outgoing connections', () =>
   gateway.name = '企业统一接入网关与多租户访问控制服务'
   assert.equal(checkRoutes(input).get('gateway').text.replaceAll('\n', ''), gateway.name)
 })
+
+test('ordinary flows use a localized heading and keep explicit labels', () => {
+  const groups = [{ name: 'Shop', items: [{ id: 'store', name: 'Store' }] }]
+  for (const [title, flow, expected] of [
+    ['交易', ['下单', '支付', '发货'], '流程'],
+    ['Checkout', ['Order', 'Pay', 'Ship'], 'Flow']
+  ]) {
+    for (const flowLabel of [undefined, 'CI/CD', 'Order status']) {
+      const spec = normalize({ title, groups, flow, flowLabel })
+      const scene = new Scene(spec)
+      topology(scene, spec)
+      const labels = scene.shapes.filter(n => n.kind === 'node' && n.text)
+        .map(n => n.text.replaceAll('\n', ' '))
+      assert.deepEqual(labels.slice(-4), [flowLabel ?? expected, ...flow])
+    }
+  }
+})

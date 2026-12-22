@@ -3,21 +3,56 @@ import assert from 'node:assert/strict'
 import {mkdtemp, readFile, writeFile, rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import {xml} from '../skills/archlayers/scripts/icons.mjs'
 import {normalize, templates} from '../skills/archlayers/scripts/model.mjs'
 import {generate, run, layout, browserForPng} from '../skills/archlayers/scripts/render.mjs'
 
 const example = name => new URL('../examples/'+name+'/input.json',import.meta.url)
+const samples=templates.flatMap(id=>[
+  {id,locale:'zh-CN',path:id},
+  {id,locale:'en',path:'en/'+id}
+])
 const simple = {title:'Site',layers:[{name:'Clients',groups:[{items:['Web','App']}]}]}
 const vectors=['json','drawio','svg','html']
 
-for (const id of templates) {
-  test(id+' auto-selection and roundtrip', async ()=>{
-    const raw=JSON.parse(await readFile(example(id),'utf8'))
+function checkExports(raw,{data,scene,template},{id,locale}) {
+  assert.equal(template,id)
+  assert.deepEqual(JSON.parse(data.json),{...raw,template:id})
+  assert.ok(data.html.includes('<html lang="'+locale+'">'))
+  assert.ok(data.html.includes(Buffer.from(data.svg).toString('base64')))
+  const items=new Map(raw.groups?.flatMap(g=>g.items.map(item=>[item.id,item.name])))
+  for (const key of items.keys()) {
+    assert.ok(data.svg.includes('data-id="'+key+'"'),key)
+    assert.ok(data.drawio.includes('id="n-'+key+'" vertex="1"'),key)
+  }
+  const edges=scene.shapes.filter(n=>n.kind==='edge' && n.from)
+  assert.equal(edges.length,raw.links?.length??0)
+  for (const [i,link] of (raw.links??[]).entries()) {
+    const edge=edges[i]
+    assert.deepEqual([edge.from,edge.to,edge.dashed],[link.from,link.to,!!link.dashed])
+    const endpoints='source="n-'+link.from+'" target="n-'+link.to+'"'
+    assert.ok(data.drawio.includes('value="'+xml(edge.label??'')+'" '+endpoints),endpoints)
+    if (!link.label) continue
+    // Narrow routes may need a caption instead of a label on the connector.
+    if (edge.label) {
+      assert.equal(edge.label,link.label)
+      assert.ok(Math.abs(edge.labelX)<1)
+    } else {
+      const caption=items.get(link.from)+' → '+items.get(link.to)+'  ·  '+link.label
+      assert.ok(data.drawio.includes('value="'+xml(caption)+'"'),caption)
+    }
+    assert.ok(data.svg.includes(xml(link.label)),link.label)
+  }
+}
+
+for (const sample of samples) {
+  test(sample.locale+' '+sample.id+' auto-selection and roundtrip', async ()=>{
+    const raw=JSON.parse(await readFile(example(sample.path),'utf8'))
     assert.equal(raw.template,undefined)
-    const {data,scene,template}=await generate(raw,vectors)
-    assert.equal(template,id)
+    const result=await generate(raw,vectors)
+    checkExports(raw,result,sample)
+    const {data,scene}=result
     assert.equal((await generate(JSON.parse(data.json),vectors)).data.svg,data.svg)
-    assert.ok(data.html.includes(Buffer.from(data.svg).toString('base64')))
     assert.doesNotMatch(data.svg,/NaN|undefined|<script|<foreignObject|<image /)
     const nodes=scene.shapes.filter(n=>n.kind==='node')
     const names=nodes.map(n=>n.text.replace(/\s/g,''))
@@ -32,12 +67,6 @@ for (const id of templates) {
     const groups=spec.groups??spec.layers.flatMap(l=>l.groups)
     for (const g of groups) for (const item of g.items)
       assert.ok(names.includes(item.name.replace(/\s/g,'')),item.name)
-    for(const edge of scene.shapes.filter(n=>n.kind==='edge' && n.label)) {
-      assert.ok(data.drawio.includes('edge="1" value="'+edge.label+'"'))
-      assert.ok(Math.abs(edge.labelX)<1)
-    }
-    for(const l of spec.links??[])
-      assert.ok(data.drawio.includes('source="n-'+l.from+'" target="n-'+l.to+'"'))
   })
 }
 
@@ -98,8 +127,11 @@ test('full export, HTML interactions and XML parsing', {skip:!process.env.ARCHLA
   const browser=await browserForPng()
   t.after(()=>browser.close())
   const page=await browser.newPage({offline:true})
-  for(const id of templates){
-    const {data,scene}=await generate(JSON.parse(await readFile(example(id))),undefined,browser)
+  for(const sample of samples){
+    const raw=JSON.parse(await readFile(example(sample.path),'utf8'))
+    const result=await generate(raw,undefined,browser)
+    checkExports(raw,result,sample)
+    const {data,scene}=result
     assert.equal(data.png.readUInt32BE(16),2*scene.width)
     assert.equal(data.png.readUInt32BE(20),2*scene.height)
     const tiled = await page.evaluate(async base64=>{
@@ -126,9 +158,15 @@ test('full export, HTML interactions and XML parsing', {skip:!process.env.ARCHLA
     await page.setContent(data.html)
     const img=page.locator('img')
     await img.waitFor({state:'visible',timeout:5000})
+    assert.equal(await img.getAttribute('alt'),raw.title)
+    assert.equal(await page.getAttribute('#save','aria-label'),sample.locale==='en'?'Save SVG':'保存 SVG')
+    assert.equal(await page.getAttribute('#save','href'),await img.getAttribute('src'))
     const initial=await img.boundingBox()
     await page.click('#plus')
-    assert.ok((await img.boundingBox()).width>initial.width)
+    const zoomed=await img.boundingBox()
+    assert.ok(zoomed.width>initial.width)
+    await page.keyboard.press('ArrowRight')
+    assert.ok((await img.boundingBox()).x<zoomed.x)
     await page.click('#fit')
     assert.deepEqual(await img.boundingBox(),initial)
   }

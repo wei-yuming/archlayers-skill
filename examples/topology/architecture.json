@@ -186,6 +186,7 @@
       "label": "复制"
     }
   ],
+  "flowLabel": "CI/CD",
   "flow": [
     {
       "name": "代码提交",

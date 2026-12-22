@@ -186,6 +186,7 @@
       "label": "Replicate"
     }
   ],
+  "flowLabel": "CI/CD",
   "flow": [
     {
       "name": "Commit",

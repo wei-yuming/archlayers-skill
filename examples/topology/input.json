@@ -59,6 +59,7 @@
     { "from": "inventory", "to": "primary" },
     { "from": "primary", "to": "replica", "label": "复制" }
   ],
+  "flowLabel": "CI/CD",
   "flow": [
     { "name": "代码提交", "icon": "git-commit-horizontal" },
     { "name": "自动测试", "icon": "flask-conical" },

@@ -1,6 +1,6 @@
 import { parseArgs } from 'node:util'
 import { fileURLToPath } from 'node:url'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve, dirname } from 'node:path'
 import { chromium } from 'playwright-core'
@@ -11,12 +11,14 @@ import { layers } from './layers.mjs'
 import { drawio, html } from './exports.mjs'
 
 const types=['svg','png','html','json','drawio']
+const version = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version
 const help = [
-  'ArchLayers 1.0.0',
+  'ArchLayers ' + version,
   'node scripts/render.mjs INPUT.json [--out DIR] [--template NAME]',
   '  --formats svg,png,html,json,drawio  (default all)',
   '  --template auto|'+templates.join('|'),
   '  --check    Validate the source and layout without writing files.',
+  '  --version  Print the installed version.',
   '  --force    Replace the selected architecture.* outputs in DIR.',
   '  --out      Output directory. Defaults to ./out.',
   'Set ARCHLAYERS_CHROME to a Chrome or Chromium executable for PNG.'
@@ -123,8 +125,10 @@ export async function generate(raw, formats=types, browser) {
 export async function run(argv) {
   const {values,positionals}=parseArgs({args:argv,allowPositionals:true,options:{
     out:{type:'string',short:'o',default:'out'},template:{type:'string'},formats:{type:'string'},
-    force:{type:'boolean'},help:{type:'boolean',short:'h'},check:{type:'boolean'}
+    force:{type:'boolean'},help:{type:'boolean',short:'h'},check:{type:'boolean'},
+    version:{type:'boolean',short:'V'}
   }})
+  if(values.version) return console.log('ArchLayers ' + version)
   if(values.help) return console.log(help)
   if(positionals.length!==1) throw Error(help)
   const formats=values.formats===undefined?types:[...new Set(values.formats.split(','))]
@@ -151,6 +155,21 @@ export async function run(argv) {
   } finally { if(browser) await browser.close() }
 }
 
-if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
+// Node 20 lacks import.meta.main. Its module URL resolves symlinks, but argv may not.
+function isEntryPoint() {
+  if (import.meta.main !== undefined) return import.meta.main
+  const entry = process.argv[1]
+  if (!entry) return false
+  const here = fileURLToPath(import.meta.url)
+  if (resolve(entry) === here) return true
+  try {
+    return realpathSync(entry) === here
+  } catch {
+    // Imported from an eval or stdin session with a non-file argument.
+    return false
+  }
+}
+
+if (isEntryPoint()) {
   run(process.argv.slice(2)).catch(e=>{ console.error('ArchLayers:',e.message); process.exitCode=1 })
 }

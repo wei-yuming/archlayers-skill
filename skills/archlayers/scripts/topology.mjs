@@ -217,5 +217,6 @@ export function topology(scene, spec) {
     scene.node({ x: 46, y, w: scene.width - 92, h, text, size: 16, color, align: 'left' })
     y += h
   }
-  scene.height = footer(scene, spec.flow, y, spec.flowLabel ?? 'CI/CD')
+  const flowLabel = spec.flowLabel ?? (/\p{Script=Han}/u.test(spec.title) ? '流程' : 'Flow')
+  scene.height = footer(scene, spec.flow, y, flowLabel)
 }

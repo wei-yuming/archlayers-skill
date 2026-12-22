@@ -59,6 +59,7 @@
     { "from": "inventory", "to": "primary" },
     { "from": "primary", "to": "replica", "label": "Replicate" }
   ],
+  "flowLabel": "CI/CD",
   "flow": [
     { "name": "Commit", "icon": "git-commit-horizontal" },
     { "name": "Automated tests", "icon": "flask-conical" },

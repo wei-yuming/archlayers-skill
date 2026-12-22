@@ -1,6 +1,6 @@
 {
   "name": "archlayers",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Draw layered architectures and connected service maps from a local JSON spec.",
   "type": "module",
   "license": "MIT",

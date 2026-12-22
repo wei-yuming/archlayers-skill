@@ -59,6 +59,7 @@ Use UTF-8 JSON. Keys are case-sensitive. Labels can be in any language.
 - Order groups left to right. Optional `column` (0–5) stacks groups in one column. After six groups, unassigned groups cycle back to the first column.
 - Each link runs `from` source ID `to` target ID. Optional `label` (up to 80 characters) and `dashed` boolean. Self-links are unsupported. Up to 160 links. Long labels that cannot fit are placed below the diagram. Crossing minimization is best effort.
 - Use `--template NAME` to override a compatible source. A topology requires explicit groups and links for all connections.
+- In a topology, the bottom row uses “流程” for titles containing Chinese characters and “Flow” otherwise. Set `"flowLabel": "CI/CD"` for a build pipeline or choose a specific label such as “Order fulfillment”.
 
 ## Local prerequisites
 
