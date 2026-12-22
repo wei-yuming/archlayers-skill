@@ -1,0 +1,44 @@
+name: Test ArchLayers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }} · ${{ matrix.suite }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - node: 20
+            suite: core
+          - node: 24
+            suite: browser
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: npm ci --prefix skills/archlayers --ignore-scripts --no-audit --no-fund
+      - name: Prepare Chrome and Chinese fonts
+        if: matrix.suite == 'browser'
+        run: |
+          google-chrome --version
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          echo "ARCHLAYERS_CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          echo "ARCHLAYERS_BROWSER_TEST=1" >> "$GITHUB_ENV"
+      - name: Check CLI, layouts and galleries
+        run: node --test tests/*.test.mjs
